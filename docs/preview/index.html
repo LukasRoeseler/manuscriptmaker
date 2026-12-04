@@ -195,6 +195,89 @@
   .os-badge-label { font-size:.88rem; }
   .os-badge-label a { margin-left:.35em; word-break:break-all; }
 
+  /* ---- MM theme ("Münster Metascience") ---------------------------------
+     Opt-in via body.mm / #paper.mm (set by setTheme()). Everything below is
+     scoped to that class, so the default R2 design above is untouched.
+     Modelled on the MMS manuscript template: Source Sans 3 for masthead,
+     title, headings and metadata; Times-style serif for running text; teal
+     #0A6E8C accent with an orange tab under the logo; two-column body.
+     Source Sans 3 is fetched on demand (only when the MM theme is active)
+     from jsDelivr (@fontsource); a local install is preferred if present. */
+  @font-face { font-family:"Source Sans 3"; font-weight:400; font-style:normal; font-display:swap;
+    src:local("Source Sans 3"), local("SourceSans3-Regular"), local("Source Sans Pro"),
+        url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.8/files/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family:"Source Sans 3"; font-weight:400; font-style:italic; font-display:swap;
+    src:local("Source Sans 3 Italic"), local("SourceSans3-It"),
+        url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.8/files/source-sans-3-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family:"Source Sans 3"; font-weight:700; font-style:normal; font-display:swap;
+    src:local("Source Sans 3 Bold"), local("SourceSans3-Bold"),
+        url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.8/files/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family:"Source Sans 3"; font-weight:700; font-style:italic; font-display:swap;
+    src:local("Source Sans 3 Bold Italic"), local("SourceSans3-BoldIt"),
+        url("https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.8/files/source-sans-3-latin-700-italic.woff2") format("woff2"); }
+
+  /* elements that exist only for the MM theme */
+  .mm-only { display:none; }
+
+  #paper.mm { --mm-sans:"Source Sans 3","Source Sans Pro","Carlito","Calibri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+              --mm-ink:#1A2A34; --mm-muted:#6B777F; --mm-rule:#C9D1D6;
+              color:#000; }
+  #paper.mm .r2-top { align-items:center; justify-content:flex-start; gap:.85rem; padding-bottom:.55rem; }
+  #paper.mm .r2-top img { height:32px; width:auto; }
+  #paper.mm .mm-kicker { display:block; font:700 1.1rem/1 var(--mm-sans); letter-spacing:.01em;
+                         color:var(--accent); text-transform:uppercase; }
+  #paper.mm .r2-meta { margin-left:auto; }
+  #paper.mm .mm-oa { display:inline-block; font:700 .56rem/1 var(--mm-sans); letter-spacing:.06em; text-transform:uppercase;
+                     color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:.22rem .6rem; white-space:nowrap; }
+  #paper.mm .r2-title { text-align:left; font:700 2.05rem/1.12 var(--mm-sans); color:var(--mm-ink); margin:1.7rem 0 .55rem; }
+  #paper.mm .mm-dateline { display:block; font:400 .72rem/1.45 var(--mm-sans); color:var(--mm-muted); margin:0 0 1.1rem; }
+  #paper.mm .mm-dateline a { color:var(--accent); text-decoration:none; }
+  #paper.mm .r2-authors { text-align:left; font:700 1.1rem/1.55 var(--mm-sans); color:var(--mm-ink); }
+  #paper.mm .r2-authors sup { color:var(--mm-ink); }
+  #paper.mm .r2-affils { text-align:left; font:italic 400 .8rem/1.4 var(--mm-sans); color:#000; margin:.35rem 0 1rem; }
+  #paper.mm .r2-badges { text-align:left; margin:.4rem 0 .8rem; }
+  #paper.mm .r2-card { background:none; border:0; border-radius:0; padding:0; margin:.9rem 0 0;
+                       font:400 .8rem/1.45 var(--mm-sans); }
+  #paper.mm .r2-card b { color:var(--accent); font-weight:700; }
+  #paper.mm #r2-abstract { margin-top:1.3rem; }
+  #paper.mm #r2-abstract b { display:block; font-size:.66rem; letter-spacing:.07em; text-transform:uppercase; margin-bottom:.25rem; }
+  #paper.mm #r2-abstract span { display:block; font:700 1.02em/1.32 var(--article-font); color:#000; text-align:justify; hyphens:auto; }
+  #paper.mm #r2-citation { border:0; }
+  #paper.mm #article > header::after { content:""; display:block; width:72px; margin:1.5rem 0 0;
+                                       border-top:var(--r2-border-w) solid var(--accent); }
+  #paper.mm #r2-body { text-align:justify; hyphens:auto; line-height:1.32; margin-top:1.6rem; }
+  #paper.mm #r2-body > :first-child { margin-top:0; }
+  #paper.mm #r2-body h1, #paper.mm #r2-body h2 { font:700 1.2rem/1.2 var(--mm-sans); color:var(--mm-ink);
+                                                  border-bottom:0; margin:1.5rem 0 .55rem; text-align:left; }
+  #paper.mm #r2-body h3, #paper.mm #r2-body h4 { font:italic 700 1.02rem/1.25 var(--mm-sans); color:var(--mm-ink);
+                                                  margin:1.1rem 0 .4rem; text-align:left; }
+  #paper.mm .r2-pdf-figure figcaption, #paper.mm .r2-figure figcaption { font:400 .78rem/1.35 var(--mm-sans); color:#000; }
+  #paper.mm .r2-figph { border-color:var(--accent); color:var(--accent); }
+  #paper.mm .r2-refs p { text-align:left; }
+  #paper.mm .r2-osbadges h3 { font-family:var(--mm-sans); color:var(--mm-ink); }
+  /* final block -> MMS footer: "● UNIVERSITY OF MÜNSTER" + citation line + license */
+  #paper.mm .r2-final { text-align:left; font-family:var(--mm-sans); color:var(--mm-muted); margin-top:2rem; }
+  #paper.mm .r2-final::before { border-top:.5px solid var(--mm-rule); margin-bottom:.9rem; }
+  #paper.mm .r2-final .line1, #paper.mm .r2-final .doi, #paper.mm .r2-final .part,
+  #paper.mm .r2-final .orgs, #paper.mm .r2-final .rule { display:none; }
+  #paper.mm .mm-final { display:block; font-size:.7rem; line-height:1.45; }
+  #paper.mm .mm-final .mm-row { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:.6rem; }
+  #paper.mm .mm-final .mm-univ { font-weight:700; text-transform:uppercase; letter-spacing:.02em; font-size:.74rem; }
+  #paper.mm .mm-final .mm-univ::before { content:"\25CF\00a0"; font-size:.7em; vertical-align:.1em; }
+  #paper.mm .mm-final .mm-cite { color:#000; }
+  #paper.mm .mm-final a { color:var(--accent); text-decoration:none; }
+
+  /* ---- layout theme switch (R2 / MM buttons in the Layout section) ---- */
+  .themeswitch { display:flex; gap:.5rem; margin:.1rem 0 .4rem; }
+  .themebtn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem;
+              background:#fff; color:#333; border:2px solid #d6d3c6; border-radius:8px; padding:.5rem .4rem .45rem;
+              font-weight:600; cursor:pointer; line-height:1.2; }
+  .themebtn img { height:26px; width:auto; max-width:100%; display:block; }
+  .themebtn .tn { font-size:.9rem; letter-spacing:.03em; }
+  .themebtn small { font-weight:400; font-size:.68rem; color:#777; }
+  .themebtn:hover { border-color:var(--accent); }
+  .themebtn[aria-pressed="true"] { border-color:var(--accent); box-shadow:0 0 0 2px rgba(0,156,207,.18) inset; background:#f6fbfd; }
+
   .empty { color:#999; text-align:center; padding:4rem 1rem; }
   .warn { background:#fff7e6; border-left:3px solid #e0a800; padding:.5rem .7rem; font-size:.82rem; margin:.6rem 0; }
 
@@ -271,6 +354,11 @@
                                    border-top:1.5pt solid var(--accent); }
     .print-runner-bottom .txt { position:absolute; right:0; top:4.6mm; text-align:right; }
     .print-runner-bottom a { color:var(--accent); text-decoration:none; }
+    /* MM theme: thin grey running rules, journal name on the right, university tag in the footer */
+    body.mm .print-runner-top::after, body.mm .print-runner-bottom::before { border-top:.4pt solid #C9D1D6; }
+    body.mm .print-runner-top .mm-run { position:absolute; right:0; bottom:4.5mm; font:400 8pt "Source Sans 3","Source Sans Pro",Carlito,Calibri,sans-serif; color:#6B777F; }
+    body.mm .print-runner-bottom { font-family:"Source Sans 3","Source Sans Pro",Carlito,Calibri,sans-serif; color:#000; }
+    body.mm .print-runner-bottom .mm-univ { position:absolute; left:0; top:4.6mm; font-weight:700; font-size:7.5pt; color:#6B777F; text-transform:uppercase; }
     .r2-figph { break-inside:avoid; }
     .r2-pdf-figure, .r2-figure { break-inside:avoid; }
     .r2-math-block { break-inside:avoid; }
@@ -393,6 +481,15 @@
 
     <details>
       <summary>Layout</summary>
+      <label id="theme-label">Journal style</label>
+      <div class="themeswitch" role="group" aria-labelledby="theme-label">
+        <button type="button" id="theme-r2" class="themebtn" data-theme="r2" aria-pressed="true" title="Replication Research (R2) design">
+          <img src="../assets/logo.png" alt="R2 logo" /><span class="tn">R2</span>
+        </button>
+        <button type="button" id="theme-mm" class="themebtn" data-theme="mm" aria-pressed="false" title="Münster Metascience design">
+          <img src="mm_logo.png" alt="MM (Münster Metascience) logo" /><span class="tn">MM</span><small>Münster Metascience</small>
+        </button>
+      </div>
       <div class="row">
         <div><label>Accent color</label><input id="m-accent" type="color" value="#009CCF" /></div>
         <div><label>&nbsp;</label><button type="button" id="m-accent-reset" class="ghost" style="width:100%;">Reset to #009CCF</button></div>
@@ -411,6 +508,7 @@
             <option value='Garamond,"EB Garamond",serif'>Garamond</option>
             <option value='Arial,"Liberation Sans",sans-serif'>Arial</option>
             <option value='Verdana,"Liberation Sans",sans-serif'>Verdana</option>
+            <option value='"TeX Gyre Termes","Times New Roman","Liberation Serif",Times,serif'>Times (Münster Metascience)</option>
           </select>
         </div>
         <div><label>Font size</label>
@@ -434,17 +532,19 @@
 
   <!-- ---------------- live article preview ---------------- -->
   <main class="stage">
-    <div class="stagebar"><span>Preview — R2 design</span><span id="srcfmt"></span></div>
+    <div class="stagebar"><span id="stagebar-title">Preview — R2 design</span><span id="srcfmt"></span></div>
     <div id="paper">
       <div class="empty" id="empty">Drop a <strong>.docx</strong>, <strong>.pdf</strong>, Markdown, or LaTeX file to see it
-        typeset in the Replication&nbsp;Research design.</div>
+        typeset in the <span id="empty-design">Replication&nbsp;Research</span> design.</div>
       <article id="article" hidden>
         <header>
           <div class="r2-top">
             <img src="../assets/logo.png" alt="R2 logo" />
+            <span class="mm-only mm-kicker" id="mm-kicker"></span>
             <div class="r2-meta" id="r2-meta"></div>
           </div>
           <h1 class="r2-title" id="r2-title"></h1>
+          <div class="mm-only mm-dateline" id="mm-dateline"></div>
           <div class="r2-authors" id="r2-authors"></div>
           <div class="r2-affils" id="r2-affils"></div>
           <div class="r2-badges" id="r2-badges"></div>
@@ -466,6 +566,7 @@
             <span id="f-year">2025</span>
           </div>
           <div class="doi" id="f-doi"></div>
+          <div class="mm-only mm-final" id="mm-final"></div>
           <div class="part" id="f-part">
             <em>Replication Research (R2, ISSN: 3052-5977)</em> is part of the<br/>
             Framework for Open and Reproducible Research Training
@@ -597,6 +698,9 @@
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+/* Layout theme: "r2" (default, Replication Research design) or "mm"
+   (Münster Metascience). Switched via the Layout buttons; see setTheme(). */
+let theme = "r2";
 const md = window.markdownit({ html:true, linkify:true, typographer:true });
 let bodyHtml = "";
 
@@ -2467,6 +2571,27 @@ function render(){
   $("#printfoot").innerHTML =
     `${esc(v("#m-journal"))}, ${esc(v("#m-year"))}, vol ${esc(v("#m-volume"))}` +
     (doi ? `, <a href="https://doi.org/${esc(doi)}">${esc(doi)}</a>` : "") + `&nbsp;`;
+  renderMM();
+}
+/* MM-theme-only pieces of the article (masthead kicker, date/DOI line and
+   MMS-style footer). They are always kept up to date but stay hidden
+   (.mm-only) unless the MM theme is active; the masthead's right-hand
+   metadata is replaced by an "Open Access" pill only in MM mode. */
+function mmJournalAbbr(j){ return /m(ü|u|ue)nster\s+meta[\s-]*science/i.test(j) ? "M. M. Sci." : j; }
+function renderMM(){
+  const v = id => $(id).value.trim();
+  const doi = v("#m-doi"), journal = v("#m-journal"), year = v("#m-year"), vol = v("#m-volume");
+  const abbr = mmJournalAbbr(journal);
+  $("#mm-kicker").textContent = $("#m-type").value.trim() || "Article";   // CSS uppercases it
+  $("#mm-dateline").innerHTML =
+    `<em>${esc(journal)}</em>, ${esc(year)}, vol ${esc(vol)}${v("#m-id")?", "+esc(v("#m-id")):""}` +
+    (doi ? ` &nbsp;•&nbsp; <a href="https://doi.org/${esc(doi)}">https://doi.org/${esc(doi)}</a>` : "");
+  $("#mm-final").innerHTML =
+    `<div class="mm-row"><span class="mm-univ">University of Münster</span>` +
+    `<span class="mm-cite"><em>${esc(abbr)}</em> (${esc(year)}) ${esc(vol)}${doi?` &nbsp;·&nbsp; <a href="https://doi.org/${esc(doi)}">${esc(doi)}</a>`:""}</span></div>` +
+    `<div>© ${esc(year)} The Authors. Published by University of Münster. This is an open access article under the CC BY license ` +
+    `(<a href="https://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</a>).</div>`;
+  if (theme === "mm") $("#r2-meta").innerHTML = `<span class="mm-oa">Open Access</span>`;
 }
 function card(id,val){ const el=$(id); el.hidden=!val; el.querySelector("span").textContent=val; }
 function esc(s){ return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -2488,8 +2613,9 @@ $("#m-accent").addEventListener("input", e => {
   document.documentElement.style.setProperty("--accent", e.target.value);
 });
 $("#m-accent-reset").addEventListener("click", () => {
-  $("#m-accent").value = "#009CCF";
-  document.documentElement.style.setProperty("--accent", "#009CCF");
+  const acc = THEMES[theme].accent;
+  $("#m-accent").value = acc;
+  document.documentElement.style.setProperty("--accent", acc);
 });
 
 /* Font, font size, border width and two-column layout — all scoped to
@@ -2518,27 +2644,86 @@ $("#m-logo").addEventListener("change", () => {
   const reader = new FileReader();
   reader.onload = () => {
     customLogo = reader.result;
-    document.querySelector(".r2-top img").src = customLogo;
+    applyLogo();
   };
   reader.readAsDataURL(file);
 });
 $("#m-logo-reset").addEventListener("click", () => {
   customLogo = null;
   $("#m-logo").value = "";
-  document.querySelector(".r2-top img").src = "../assets/logo.png";
+  applyLogo();
 });
+
+/* ---------- layout theme switch (R2 / MM) ----------
+   "r2" is the default and renders exactly as before. "mm" adds the class
+   `mm` to <body> and #paper; all MM styling is scoped to that class (see the
+   "MM theme" CSS block), so nothing else changes. Switching also swaps the
+   masthead logo and the theme's accent colour / font / font size / two-column
+   default (and the journal name if it still has the other theme's default);
+   the values you had before are remembered and restored when you switch back. */
+const R2_FONT = $("#m-font").options[0].value;
+const THEMES = {
+  r2: { label:"R2 design", emptyName:"Replication Research", accent:"#009CCF",
+        logo:"../assets/logo.png", logoAlt:"R2 logo", logoName:"R2",
+        font:R2_FONT, fontsize:"1", twocol:false, journal:"Replication Research (R2)" },
+  mm: { label:"Münster Metascience", emptyName:"Münster Metascience", accent:"#0A6E8C",
+        logo:"mm_logo.png", logoAlt:"MM (Münster Metascience) logo", logoName:"MM",
+        font:'"TeX Gyre Termes","Times New Roman","Liberation Serif",Times,serif', fontsize:".9", twocol:true, journal:"Münster Meta Science" }
+};
+let themeSaved = {};   // per-theme remembered {accent,font,fontsize,twocol,journal}
+function applyLogo(){
+  const img = document.querySelector(".r2-top img");
+  img.src = customLogo || THEMES[theme].logo;
+  img.alt = customLogo ? "Custom logo" : THEMES[theme].logoAlt;
+}
+const CARD_LABELS = { "r2-abstract":["Abstract.","Abstract"], "r2-keywords":["Keywords.","Keywords:"],
+                      "r2-lay":["Lay summary.","Lay summary:"], "r2-citation":["Citation.","Citation:"] };
+function setTheme(t, opts){
+  opts = opts || {};
+  if (!THEMES[t]) t = "r2";
+  const prev = theme, T = THEMES[t];
+  if (!opts.keepFields && t !== prev){
+    themeSaved[prev] = { accent:$("#m-accent").value, font:$("#m-font").value, fontsize:$("#m-fontsize").value,
+                         twocol:$("#m-twocol").checked, journal:$("#m-journal").value };
+    const S = themeSaved[t] || T;
+    $("#m-accent").value = S.accent;   document.documentElement.style.setProperty("--accent", S.accent);
+    $("#m-font").value = S.font;       document.documentElement.style.setProperty("--article-font", $("#m-font").value);
+    $("#m-fontsize").value = S.fontsize; document.documentElement.style.setProperty("--article-fontsize", $("#m-fontsize").value);
+    $("#m-twocol").checked = S.twocol;
+    if ($("#m-journal").value.trim() === THEMES[prev].journal) $("#m-journal").value = (themeSaved[t] && themeSaved[t].journal) || T.journal;
+    customLogo = null; $("#m-logo").value = "";   // the masthead logo follows the theme
+  }
+  theme = t;
+  document.body.classList.toggle("mm", t === "mm");
+  $("#paper").classList.toggle("mm", t === "mm");
+  document.querySelectorAll(".themebtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === t)));
+  $("#stagebar-title").textContent = "Preview — " + T.label;
+  $("#empty-design").textContent = T.emptyName;
+  $("#m-accent-reset").textContent = "Reset to " + T.accent;
+  $("#m-logo-reset").textContent = "Reset to " + T.logoName + " logo";
+  Object.entries(CARD_LABELS).forEach(([id, [r2, mm]]) => { $("#" + id + " > b").textContent = t === "mm" ? mm : r2; });
+  applyLogo();
+  render();
+}
+document.querySelectorAll(".themebtn").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.theme)));
 
 /* ---------- download standalone HTML ---------- */
 $("#dl").addEventListener("click", async () => {
   if ($("#article").hidden) { warn("Load a manuscript first."); return; }
   const css = document.querySelector("style").textContent;
   const article = await inlineImages($("#article").cloneNode(true));
+  // The custom properties live on :root in the app (above the article CSS), so
+  // carry their current values into the standalone file too.
+  const rootCs = getComputedStyle(document.documentElement);
+  const rootVars = ["--accent","--card-bg","--card-border","--article-font","--article-fontsize","--r2-border-w"]
+    .map(n => `${n}:${rootCs.getPropertyValue(n).trim()}`).join(";");
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>${esc($("#m-title").value||"R2 preview")}</title><style>
+<title>${esc($("#m-title").value||(theme==="mm"?"MM preview":"R2 preview"))}</title><style>
+:root{${rootVars}}
 body{font-family:"Calibri","Carlito",system-ui,sans-serif;color:#1c1c1c;line-height:1.5;margin:0;}
 #paper{max-width:900px;margin:0 auto;padding:2rem;}
 ${css.split("/* ---- article preview")[1]?("/* ---- article preview"+css.split("/* ---- article preview")[1]):css}
-</style></head><body><div id="paper">${article.innerHTML}</div></body></html>`;
+</style></head><body class="${theme==="mm"?"mm":""}"><div id="paper" class="${theme==="mm"?"mm":""}">${article.innerHTML}</div></body></html>`;
   const blob = new Blob([html], {type:"text/html"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = ($("#m-id").value || "r2-preview") + ".html"; a.click();
@@ -2635,10 +2820,12 @@ function buildWordHtml(){
   // masthead rule below were showing up completely unstyled.
   const card = (label, val, side) => val ? `<table role="presentation" width="100%" style="margin:8pt 0;"><tr><td style="background:${CARDBG};border:0.5pt solid ${CARDBORDER};border-${side||"left"}:3pt solid ${ACCENT};padding:6pt 10pt;font-size:11pt;"><b>${label}.</b> ${esc(val)}</td></tr></table>` : "";
 
+  if (theme === "mm") return buildWordHtmlMM({ v, ACCENT, doi, authorsHtml, affils, affilsHtml, badgeImgs });
+
   const header = `
 <table role="presentation" width="100%" style="margin-bottom:10pt;">
   <tr>
-    <td width="50%" style="vertical-align:bottom;border-bottom:2pt solid ${ACCENT};padding-bottom:4pt;"><img src="${customLogo || "../assets/logo.png"}" height="40"></td>
+    <td width="50%" style="vertical-align:bottom;border-bottom:2pt solid ${ACCENT};padding-bottom:4pt;"><img src="${customLogo || THEMES.r2.logo}" height="40"></td>
     <td width="50%" style="text-align:right;font-size:9pt;line-height:1.5;vertical-align:bottom;border-bottom:2pt solid ${ACCENT};padding-bottom:4pt;">${metaLines}</td>
   </tr>
 </table>
@@ -2667,6 +2854,52 @@ ${doi ? `<p style="text-align:center;"><a href="https://doi.org/${esc(doi)}" sty
   return { header, body: bodyHtml, finalBlock };
 }
 
+/* MM-theme variant of the Word/Google-Docs article (same constraints as
+   buildWordHtml: tables + inline styles only). Left-aligned Source Sans 3
+   (falls back to Calibri/Arial) masthead/title/authors, serif running text,
+   bold serif abstract under a teal "ABSTRACT" label, grey MMS-style footer. */
+const MM_WORD_SANS = '"Source Sans 3","Source Sans Pro",Calibri,Carlito,Arial,sans-serif';
+const MM_WORD_SERIF = '"TeX Gyre Termes","Times New Roman","Liberation Serif",Times,serif';
+function buildWordHtmlMM({ v, ACCENT, doi, authorsHtml, affils, affilsHtml, badgeImgs }){
+  const INK = "#1A2A34", MUTED = "#6B777F", RULE = "#C9D1D6";
+  const journal = v("#m-journal"), year = v("#m-year"), vol = v("#m-volume");
+  const kicker = (v("#m-type") || "Article").toUpperCase();
+  const dateline = `<i>${esc(journal)}</i>, ${esc(year)}, vol ${esc(vol)}${v("#m-id")?", "+esc(v("#m-id")):""}` +
+    (doi ? ` &nbsp;&bull;&nbsp; <a href="https://doi.org/${esc(doi)}" style="text-decoration:none;"><span style="color:${ACCENT};">https://doi.org/${esc(doi)}</span></a>` : "");
+  const abstract = v("#m-abstract"), kw = v("#m-keywords"), lay = v("#m-lay"), cit = v("#m-citation");
+  const inlineCard = (label, val) => val ? `<p style="font-family:${MM_WORD_SANS};font-size:9pt;margin:6pt 0 0;"><b style="color:${ACCENT};">${label}:</b> ${esc(val)}</p>` : "";
+
+  const header = `
+<table role="presentation" width="100%" style="margin-bottom:12pt;">
+  <tr>
+    <td width="70%" style="vertical-align:bottom;border-bottom:2pt solid ${ACCENT};padding-bottom:4pt;"><img src="${customLogo || THEMES.mm.logo}" height="30">
+      &nbsp;<span style="font-family:${MM_WORD_SANS};font-size:14pt;font-weight:bold;color:${ACCENT};">${esc(kicker)}</span></td>
+    <td width="30%" style="text-align:right;vertical-align:bottom;border-bottom:2pt solid ${ACCENT};padding-bottom:4pt;font-family:${MM_WORD_SANS};font-size:7pt;font-weight:bold;color:${ACCENT};">OPEN ACCESS</td>
+  </tr>
+</table>
+<h1 style="font-family:${MM_WORD_SANS};font-size:22pt;line-height:1.1;font-weight:bold;color:${INK};text-align:left;margin:18pt 0 6pt;">${esc(v("#m-title")||"Untitled")}</h1>
+<p style="font-family:${MM_WORD_SANS};font-size:8pt;color:${MUTED};margin:0 0 10pt;">${dateline}</p>
+<p style="font-family:${MM_WORD_SANS};font-weight:bold;font-size:12pt;color:${INK};margin:0;">${authorsHtml}</p>
+${affils.length ? `<p style="font-family:${MM_WORD_SANS};font-style:italic;font-size:9pt;margin:3pt 0 10pt;">${affilsHtml}</p>` : ""}
+${badgeImgs ? `<p>${badgeImgs}</p>` : ""}
+${abstract ? `<p style="font-family:${MM_WORD_SANS};font-size:8pt;font-weight:bold;letter-spacing:1pt;color:${ACCENT};margin:14pt 0 2pt;">ABSTRACT</p>
+<p style="font-family:${MM_WORD_SERIF};font-size:10.5pt;font-weight:bold;text-align:justify;margin:0;">${esc(abstract)}</p>` : ""}
+${inlineCard("Keywords", kw)}
+${inlineCard("Lay summary", lay)}
+${inlineCard("Citation", cit)}
+<hr style="border:none;border-top:1.5pt solid ${ACCENT};width:72pt;margin:14pt 0 0;" align="left">`;
+
+  const finalBlock = `
+<hr style="border:none;border-top:0.5pt solid ${RULE};margin-top:24pt;">
+${buildOsBadgesBlockWord()}
+<p style="font-family:${MM_WORD_SANS};font-size:8pt;margin:8pt 0 2pt;"><b style="color:${MUTED};">&#9679; UNIVERSITY OF M&#220;NSTER</b>
+  &nbsp;&nbsp;&nbsp; <i>${esc(mmJournalAbbr(journal))}</i> (${esc(year)}) ${esc(vol)}${doi ? ` &nbsp;&middot;&nbsp; <a href="https://doi.org/${esc(doi)}" style="text-decoration:none;"><span style="color:${ACCENT};">${esc(doi)}</span></a>` : ""}</p>
+<p style="font-family:${MM_WORD_SANS};font-size:7pt;color:${MUTED};margin:0;">&copy; ${esc(year)} The Authors. Published by University of M&#252;nster. This is an open access article under the CC BY license
+  (<a href="https://creativecommons.org/licenses/by/4.0/" style="text-decoration:none;"><span style="color:${ACCENT};">http://creativecommons.org/licenses/by/4.0/</span></a>).</p>`;
+
+  return { header, body: bodyHtml, finalBlock };
+}
+
 /* Shared by #docx and #gdocs: same assembled article (masthead, badges,
    front-matter cards, body, final block), with every image rasterized
    and explicitly sized (see rasterizeImagesForDocx). */
@@ -2675,8 +2908,10 @@ async function buildRasterizedArticleHtml(){
   const holder = document.createElement("div");
   holder.innerHTML = header + body + finalBlock;
   await rasterizeImagesForDocx(holder);
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc($("#m-title").value||"R2 preview")}</title></head>
-<body style="font-family:Calibri, Carlito, sans-serif; font-size:11pt; color:#1c1c1c;">
+  const mm = theme === "mm";
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc($("#m-title").value||(mm?"MM preview":"R2 preview"))}</title>${
+    mm ? `<style>h1,h2,h3,h4{font-family:${MM_WORD_SANS};color:#1A2A34;} h2{font-size:13pt;} h3,h4{font-size:11pt;font-style:italic;}</style>` : ""}</head>
+<body style="${mm ? `font-family:${MM_WORD_SERIF}; font-size:10.5pt; color:#000;` : "font-family:Calibri, Carlito, sans-serif; font-size:11pt; color:#1c1c1c;"}">
 ${holder.innerHTML}
 </body></html>`;
 }
@@ -2756,7 +2991,7 @@ function collectDraft(){
   const checks = {}; DRAFT_CHECKS.forEach(id => checks[id] = $("#"+id).checked);
   return { id: Date.now(), name: $("#m-title").value.trim() || "Untitled draft",
     savedAt: new Date().toISOString(), srcfmt: $("#srcfmt").textContent,
-    fileinfo: $("#fileinfo").innerHTML, bodyHtml, fields, checks, logo: customLogo };
+    fileinfo: $("#fileinfo").innerHTML, bodyHtml, fields, checks, logo: customLogo, theme };
 }
 function restoreDraft(d){
   Object.entries(d.fields||{}).forEach(([id,val]) => { const el = $("#"+id); if (el) el.value = val; });
@@ -2767,10 +3002,11 @@ function restoreDraft(d){
   document.documentElement.style.setProperty("--r2-border-w", ($("#m-borderw").value||"2") + "px");
   $("#m-borderw-val").textContent = ($("#m-borderw").value||"2") + "px";
   customLogo = d.logo || null;
-  document.querySelector(".r2-top img").src = customLogo || "../assets/logo.png";
   bodyHtml = d.bodyHtml || "";
   $("#srcfmt").textContent = d.srcfmt || "";
   $("#fileinfo").innerHTML = d.fileinfo || "";
+  themeSaved = {};
+  setTheme(d.theme || "r2", { keepFields:true });   // theme class, logo (customLogo or theme default), labels; then render()
   warn(""); setStatus(""); render();
 }
 async function refreshDraftCount(){
@@ -2855,7 +3091,9 @@ function preparePrint(){
   top.className = "print-runner-top";
   const bottom = document.createElement("div");
   bottom.className = "print-runner-bottom";
-  bottom.innerHTML = `<span class="txt">${$("#printfoot").innerHTML}</span>`;
+  bottom.innerHTML = (theme === "mm" ? `<span class="mm-univ">● University of Münster</span>` : "") +
+    `<span class="txt">${$("#printfoot").innerHTML}</span>`;
+  if (theme === "mm") top.innerHTML = `<span class="mm-run">${esc($("#m-journal").value.trim())}</span>`;
   document.body.append(top, bottom);
 }
 function cleanupPrint(){
