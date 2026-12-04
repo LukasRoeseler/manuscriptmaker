@@ -200,7 +200,7 @@
      scoped to that class, so the default R2 design above is untouched.
      Modelled on the Münster Metascience journal design (OJS site): Source
      Sans 3 for masthead, title, headings and metadata; Times-style serif
-     for running text; green #2e6b3f accent; two-column body.
+      for running text; teal #0A6E8C accent; two-column body.
      Source Sans 3 is fetched on demand (only when the MM theme is active)
      from jsDelivr (@fontsource); a local install is preferred if present. */
   @font-face { font-family:"Source Sans 3"; font-weight:400; font-style:normal; font-display:swap;
@@ -487,7 +487,7 @@
           <img src="../assets/logo.png" alt="R2 logo" /><span class="tn">R2</span>
         </button>
         <button type="button" id="theme-mm" class="themebtn" data-theme="mm" aria-pressed="false" title="MM design">
-          <img src="mm_logo.webp" alt="MM logo" /><span class="tn">MM</span>
+          <img src="mm_logo.png" alt="MM logo" /><span class="tn">MM</span>
         </button>
       </div>
       <div class="row">
@@ -2666,8 +2666,8 @@ const THEMES = {
   r2: { label:"R2 design", emptyName:"Replication Research", accent:"#009CCF",
         logo:"../assets/logo.png", logoAlt:"R2 logo", logoName:"R2",
         font:R2_FONT, fontsize:"1", twocol:false, journal:"Replication Research (R2)" },
-  mm: { label:"MM design", emptyName:"MM", accent:"#2e6b3f",
-        logo:"mm_logo.webp", logoAlt:"MM logo", logoName:"MM",
+  mm: { label:"MM design", emptyName:"MM", accent:"#0A6E8C",
+        logo:"mm_logo.png", logoAlt:"MM logo", logoName:"MM",
         font:'"TeX Gyre Termes","Times New Roman","Liberation Serif",Times,serif', fontsize:".9", twocol:true, journal:"Münster Meta Science" }
 };
 let themeSaved = {};   // per-theme remembered {accent,font,fontsize,twocol,journal}
